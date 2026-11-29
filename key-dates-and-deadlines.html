@@ -36,32 +36,27 @@
         <!-- Main content for the Key Dates and Deadlines page: key dates and deadline from academic calendar. -->
         <main>
             <!-- Page introduction: feature name and one-line purpose -->
-            <h1>Key Dates and Deadlines</h1>
-            <p>This page will show notable campus dates and deadlines missed while student is traveling.</p> 
+            <div class="p-3 nwu-lightgold">
+                <h1>Key Dates and Deadlines</h1>
+                <p>This page will show notable campus dates and deadlines missed while student is traveling.</p> 
+            </div>
+
+            <p id="key-date-deadline-message"></p> 
+
             <!-- Key dates table: campus dates and deadlines affected by travel (date, event, notes),
-            to be filled from a JSON file of academic calendar dates, with a "date updated" line.
-            Currently placeholder text only. -->
+            to be filled from an script.js array of academic calendar dates, with a "date updated" line. -->
             <table class="table">
                 <thead>
                     <tr>
-                        <th scope="col">Date</th>
-                        <th scope="col">Event</th>
-                        <th scope="col">Notes</th>
+                        <th class="col-date" scope="col">Date</th>
+                        <th class="col-event" scope="col">Event</th>
+                        <th class="col-notes" scope="col">Notes</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>Date</td>
-                        <td>Event name</td>
-                        <td>Notes</td>
-                    </tr>
-                    <tr>
-                        <td>Date</td>
-                        <td>Event name</td>
-                        <td>Notes</td>
-                    </tr>
+                <tbody id="key-date-deadline-body">
                 </tbody>
-            </table>
+            </table> 
+            <p id="date-updated-message"></p>
         </main>
 
         <!-- TODO - identify and build content -->

@@ -14,6 +14,18 @@
   border-radius: 0.5rem;
 }
 
+.col-date {
+  width: 5rem;
+}
+
+.col-event {
+  width: 7rem;
+}
+
+.col-notes {
+  width: 9rem;
+}
+
 
 /* Makes the confirmation-message line stand out after user inputs trip information. */
 #confirmation-message {
@@ -24,6 +36,12 @@
 
 /* Makes the weather-message line stand out so user is alerted to input travel information. */
 #weather-message {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: rgb(221, 7, 7);
+}
+
+#key-date-deadline-message {
   font-size: 1.5rem;
   font-weight: bold;
   color: rgb(221, 7, 7);

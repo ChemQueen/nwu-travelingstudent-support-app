@@ -90,7 +90,7 @@ const midForecast = document.getElementById("afternoon-forecast");
 const pmTemp = document.getElementById("evening-temp");
 const pmForecast = document.getElementById("evening-forecast");
 
-weather_code = {
+const weather_code = {
 	"0": "Clear sky",
 	"1": "Mainly clear",
 	"2": "Partly cloudy",
@@ -120,7 +120,7 @@ weather_code = {
 	"96": "Thunderstorm with slight hail",
 	"97": "Heavy thunderstorm",
 	"99": "Thunderstorm with heavy hail"
-}
+};
 
 if (amForecast) {
   if (chosenDate) {
@@ -131,3 +131,51 @@ if (amForecast) {
   }
 };
 
+function showKeyDates() {
+  const tripDates = keyDates.filter(function(item) {
+    return item.date >= departDate && item.date <= returnDate
+  });
+  dateUpdatedMessage.textContent = "Date Updated: " + dateUpdated;
+  if (tripDates.length === 0) {
+    keyDateDeadlineMessage.textContent = "No key dates fall during your trip."
+    return
+  } 
+  for (const item of tripDates) {
+    const itemRow = document.createElement("tr");
+    const itemDate = document.createElement("td");
+    const itemEvent = document.createElement("td");
+    const itemNotes = document.createElement("td");
+    itemDate.textContent = item.date;
+    itemEvent.textContent = item.event;
+    itemNotes.textContent = item.notes;
+    itemRow.appendChild(itemDate);
+    itemRow.appendChild(itemEvent);
+    itemRow.appendChild(itemNotes);
+    keyDateDeadlineBody.appendChild(itemRow);
+  }
+}
+
+const keyDates = [
+  {date: "2026-12-07", event: "Culmination Week Begins", notes: "Last week of the 26/FA term, no exams, only project presentations and practicum exams administered this week."},
+  {date: "2026-12-14", event: "Finals Week Begins", notes: "Finals Exams are scheduled for Dec 14 thru Dec 17"},
+  {date: "2026-12-14", event: "Winter Term Begins", notes: "5-week term runs Dec 14, 2026 thru Jan 15, 2027"},
+  {date: "2026-12-15", event: "Winter Term Add/Drop Deadline", notes: "After this deadline passes, it is only possible to withdraw from a course."},
+  {date: "2026-12-23", event: "NWU closed thru Jan 1, 2027", notes: ""},
+  {date: "2027-01-01", event: "Winter Term Withdrawal Deadline", notes: ""},
+  
+];
+const dateUpdated = "2026-11-29";
+const departDate = localStorage.getItem("departDate");
+const returnDate = localStorage.getItem("returnDate");
+const keyDateDeadlineMessage = document.getElementById("key-date-deadline-message");
+const keyDateDeadlineBody = document.getElementById("key-date-deadline-body");
+const dateUpdatedMessage = document.getElementById("date-updated-message");
+
+
+if (keyDateDeadlineBody) {
+  if (departDate && returnDate) {
+    showKeyDates();
+  } else {
+    document.getElementById("key-date-deadline-message").textContent = "Please enter trip info on Home page!"
+  }
+};
