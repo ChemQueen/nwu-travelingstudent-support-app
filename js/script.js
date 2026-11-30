@@ -25,6 +25,41 @@ if (form) {
   })
 };
 
+function updateEmail() {
+  emailDraft.textContent = "Dear " + (instructorName.value || "[instructor]") + ","
+  + "\n\n" + "I will be traveling for " + tripName + " to "  + destination 
+  + " from " + departDate + " through " + returnDate + "."
+  + "\n\n" + "Since I will miss your " + (className.value || "[class name]") + 
+  " during this time period, I propose the following plan to make up the work I will miss: "
+  + "\n\n" + (makeupPlan.value || "[make-up plan]") + "."
+  + "\n\n" + "At your earliest convenience, please let me know if you approve of this make-up plan, "
+  + " or suggest a plan that you do approve."
+  + "\n\n" + "Sincerely," 
+  + "\n" + (yourName.value || "[your name]")
+}
+
+const tripName = localStorage.getItem("tripName");
+const destination = localStorage.getItem("destination");
+const departDate = localStorage.getItem("departDate");
+const returnDate = localStorage.getItem("returnDate");
+const instructorName = document.getElementById("instructor-name");
+const className = document.getElementById("class-name");
+const makeupPlan = document.getElementById("makeup-plan");
+const yourName = document.getElementById("your-name");
+const emailDraft = document.getElementById("email-draft");
+const classForm = document.getElementById("class-form")
+
+if (classForm) {
+  if (departDate && returnDate) {
+    updateEmail();
+    classForm.addEventListener("input", function(event) {
+      updateEmail();
+    });
+  } else {
+    document.getElementById("email-message").textContent = "Please enter trip info on Home page!"
+  }
+};
+
 async function getForecast() {
   const urlLocation = "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(chosenLocation) + "&count=1&language=en&format=json"
   console.log(urlLocation)
@@ -165,8 +200,6 @@ const keyDates = [
   
 ];
 const dateUpdated = "2026-11-29";
-const departDate = localStorage.getItem("departDate");
-const returnDate = localStorage.getItem("returnDate");
 const keyDateDeadlineMessage = document.getElementById("key-date-deadline-message");
 const keyDateDeadlineBody = document.getElementById("key-date-deadline-body");
 const dateUpdatedMessage = document.getElementById("date-updated-message");

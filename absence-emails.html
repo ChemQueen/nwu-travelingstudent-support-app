@@ -30,28 +30,64 @@
             </div>
         </div>
     </nav>
-
+    
     <!-- Bootstrap layout centers the page content and adds margins, mt-4 adds space at top -->
     <div class="container mt-4">
         <!-- Main content for the Absence Emails page: using trip travel dates saved in localStorage, 
-        missed classes will be identified and email absence notification drafts created. -->
+        a missed class will be identified and email absence notification draft created. -->
         <main>
             <!-- Page introduction: feature name and one-line purpose -->
-            <h1>Absence Email Generator</h1>
-            <p>This page will draft absence email notifications students send to their instructors.</p> 
-        <!-- Your Classes: the student enters the classes, instructors, and make-up plan information for instructional content
-            missed for travel (input fields and drop-down menus come next). Currently placeholder text only. -->
-            <section>
-                <h2>Your Classes</h2>
-                <p>This is where a student will identify classes, instructor, and content missed for travel.</p>
-        </section>
-        <!-- Your Emails: a ready-to-copy absence email draft for each class entered above. 
-            Currently placeholder text only. -->
-        <section>
-                <h2>Your Emails</h2>
-                <p>This is where absence email notification drafts will appear for a student to cut/paste/send to their instructors.</p>
-                <p>The draft notification will include subject line and body text specific to class date missed and make-up plan for missed class activity.</p>
-            </section>
+            <div class="p-3 nwu-lightgold">
+                <h1>Absence Email Generator</h1>
+                <p>This page will draft absence email notifications students can send to their instructors.</p> 
+            </div>
+    
+            <div class="mt-4 mb-5">
+                <div class="row g-3">
+                    <!-- Your Classes: the student enters a missed class, instructor, and make-up plan information for 
+                    instructional content missed for travel. -->
+                    <section class="col-md-6">
+                        <div class="p-3 h-100 nwu-lightgold">
+                            <h2>Your Missed Class</h2>
+                            <p>This is where a student will identify class, instructor, and content missed for travel.</p>
+                            <p id="email-message"></p>
+                            <!-- Semantic HTML <form> used to group controls for collecting input from a user. -->
+                            <!-- id="class-form" is used by script.js to find it and save info from each of the input fields. -->
+                            <form id="class-form">
+                                <!-- label's 'for' matches the input's id -->
+                                <div class="row g-3">
+                                    <div class="col-md-12">
+                                        <label for="instructor-name" class="form-label">Instructor Name:</label>
+                                        <input type="text" class="form-control" id="instructor-name" name="instructor-name" required>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label for="class-name" class="form-label">Class Name:</label>
+                                        <input type="text" class="form-control" id="class-name" name="class-name" required>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label for="makeup-plan" class="form-label">Make-up Plan:</label>
+                                        <input type="text" class="form-control" id="makeup-plan" name="makeup-plan" required>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label for="your-name" class="form-label">Your Name:</label>
+                                        <input type="text" class="form-control" id="your-name" name="your-name" required>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                    <!-- Your Emails: a ready-to-copy absence email draft for each class entered above. -->
+                    <section class="col-md-6">
+                        <div class="p-3 h-100 nwu-lightgold">
+                            <h2>Your Missed Class Email</h2>
+                            <p id="email-draft"></p>
+                            <div class="mt-3">
+                                <button type="button" class="btn btn-primary" id="copy-button">Copy</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
         </main>
 
         <!-- TODO - identify and build content -->
