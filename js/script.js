@@ -173,23 +173,25 @@ if (amForecast) {
 };
 
 function showKeyDates() {
-  const tripDates = keyDates.filter(function(item) {
-    return item.date >= departDate && item.date <= returnDate
+  const tripKeyDates = keyDates.filter(function(item) {
+    return item.startDate <= returnDate && item.endDate >= departDate
   });
-  dateUpdatedMessage.textContent = "Date Updated: " + dateUpdated;
-  if (tripDates.length === 0) {
+  if (tripKeyDates.length === 0) {
     keyDateDeadlineMessage.textContent = "No key dates fall during your trip."
     return
   } 
-  for (const item of tripDates) {
+  for (const item of tripKeyDates) {
     const itemRow = document.createElement("tr");
-    const itemDate = document.createElement("td");
+    const itemStartDate = document.createElement("td");
+    const itemEndDate = document.createElement("td");
     const itemEvent = document.createElement("td");
     const itemNotes = document.createElement("td");
-    itemDate.textContent = item.date;
+    itemStartDate.textContent = item.startDate;
+    itemEndDate.textContent = item.endDate;
     itemEvent.textContent = item.event;
     itemNotes.textContent = item.notes;
-    itemRow.appendChild(itemDate);
+    itemRow.appendChild(itemStartDate);
+    itemRow.appendChild(itemEndDate);
     itemRow.appendChild(itemEvent);
     itemRow.appendChild(itemNotes);
     keyDateDeadlineBody.appendChild(itemRow);
@@ -197,21 +199,22 @@ function showKeyDates() {
 }
 
 const keyDates = [
-  {date: "2026-12-07", event: "Culmination Week Begins", notes: "Last week of the 26/FA term, no exams, only project presentations and practicum exams administered this week."},
-  {date: "2026-12-14", event: "Finals Week Begins", notes: "Finals Exams are scheduled for Dec 14 thru Dec 17"},
-  {date: "2026-12-14", event: "Winter Term Begins", notes: "5-week term runs Dec 14, 2026 thru Jan 15, 2027"},
-  {date: "2026-12-15", event: "Winter Term Add/Drop Deadline", notes: "After this deadline passes, it is only possible to withdraw from a course."},
-  {date: "2026-12-23", event: "NWU closed thru Jan 1, 2027", notes: ""},
-  {date: "2027-01-01", event: "Winter Term Withdrawal Deadline", notes: ""},
-  
+  {startDate: "2026-12-07", endDate: "2026-12-11", event: "Culmination Week", notes: "Last week of the 26/FA term, no exams, only project presentations and practicum exams administered this week."},
+  {startDate: "2026-12-14", endDate: "2026-12-17", event: "Finals Week", notes: "Finals Exams are scheduled for Dec 14 thru Dec 17"},
+  {startDate: "2026-12-14", endDate: "2026-12-14", event: "Winter Term Begins", notes: "5-week term runs Dec 14, 2026 thru Jan 15, 2027"},
+  {startDate: "2026-12-15", endDate: "2026-12-15", event: "Winter Term Add/Drop Deadline", notes: "After this deadline passes, it is only possible to withdraw from a course."},
+  {startDate: "2026-12-23", endDate: "2027-01-01", event: "NWU closed thru Jan 1, 2027", notes: ""},
+  {startDate: "2027-01-01", endDate: "2027-01-01", event: "Winter Term Withdrawal Deadline", notes: ""},
 ];
-const dateUpdated = "2026-11-29";
+
+const dateUpdated = "2026-12-04";
 const keyDateDeadlineMessage = document.getElementById("key-date-deadline-message");
 const keyDateDeadlineBody = document.getElementById("key-date-deadline-body");
 const dateUpdatedMessage = document.getElementById("date-updated-message");
 
 
 if (keyDateDeadlineBody) {
+  dateUpdatedMessage.textContent = "Date Updated: " + dateUpdated;
   if (departDate && returnDate) {
     showKeyDates();
   } else {

@@ -15,28 +15,30 @@
 }
 
 .col-date {
-  width: 5rem;
+  width: 6rem;
 }
 
 .col-event {
-  width: 7rem;
+  width: 6rem;
 }
 
 .col-notes {
-  width: 9rem;
+  width: 8rem;
 }
 
 
-/* Makes the email draft show line breaks. */
-#email-draft {
-  white-space: pre-wrap;
-}
+
 
 /* Makes the confirmation-message line stand out after user inputs trip information. */
 #confirmation-message {
   font-size: 1.5rem;
   font-weight: bold;
   color: darkgreen;
+}
+
+/* Makes the email draft show line breaks. */
+#email-draft {
+  white-space: pre-wrap;
 }
 
 #email-message {
