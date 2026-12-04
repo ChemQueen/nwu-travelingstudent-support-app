@@ -38,6 +38,7 @@ function updateEmail() {
   + "\n" + (yourName.value || "[your name]")
 }
 
+const classForm = document.getElementById("class-form");
 const tripName = localStorage.getItem("tripName");
 const destination = localStorage.getItem("destination");
 const departDate = localStorage.getItem("departDate");
@@ -47,13 +48,18 @@ const className = document.getElementById("class-name");
 const makeupPlan = document.getElementById("makeup-plan");
 const yourName = document.getElementById("your-name");
 const emailDraft = document.getElementById("email-draft");
-const classForm = document.getElementById("class-form")
+const copyButton = document.getElementById("copy-button");
+const copyMessage = document.getElementById("copy-message");
 
 if (classForm) {
   if (departDate && returnDate) {
     updateEmail();
     classForm.addEventListener("input", function(event) {
       updateEmail();
+    });
+    copyButton.addEventListener("click", function() {
+      const text = emailDraft.textContent;
+      navigator.clipboard.writeText(text).then(function(){copyMessage.textContent="Copied!"});
     });
   } else {
     document.getElementById("email-message").textContent = "Please enter trip info on Home page!"
