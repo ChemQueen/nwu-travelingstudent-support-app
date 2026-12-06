@@ -72,6 +72,11 @@ async function getForecast() {
   
   console.log(urlLocation)
 
+  // Looks up the destination's coordinates and time zone with the Open-Meteo geocoding API.
+  // data1 is declared outside the try so the code below can still read it.
+  // The catch handles network failures and server errors (the response.ok check throws on those).
+  // A destination with no match comes back as a normal response with no results,
+  // so the check after this block handles that case.
   let data1;
   try {
     const response1 = await fetch(urlLocation); // network drops, ERR_CONNECTION_RESET case
@@ -122,8 +127,28 @@ async function getForecast() {
   // match local time instead of GMT.
   // The date comes from localStorage. await pauses until the response arrives.
 
-  const response2 = await fetch(urlWeather);
-  const data2 = await response2.json();
+  // Unlike the geocoding request above, this one does not check response.ok.
+  // A date outside the allowed range comes back as status 400 with a JSON body
+  // ("error": true) and no hourly data. Throwing on the status would show the
+  // student "Network failure," so the body is read instead and the hourly check
+  // below shows the date message. The catch handles only real network or JSON failures.
+  let data2;
+  try {
+    const response2 = await fetch(urlWeather); // network drops, ERR_CONNECTION_RESET case
+    data2 = await response2.json(); // JSON body returned not valid
+  } catch (error) {
+    document.getElementById("weather-message").textContent = "Network failure, try again.";
+    console.error(error);
+    return;
+  }
+
+  // const response2 = await fetch(urlWeather);
+  // const data2 = await response2.json();
+
+  if (!data2.hourly) {
+    document.getElementById("weather-message").textContent = ("Event Date must occur within the next two weeks, try again.");
+    return;
+  }
 
   console.log(data2.hourly);
   // hourly.temperature_2m holds one value per hour starting at midnight local time,
