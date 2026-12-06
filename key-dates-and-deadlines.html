@@ -38,10 +38,10 @@
             <!-- Page introduction: feature name and one-line purpose -->
             <div class="p-3 nwu-lightgold">
                 <h1>Key Dates and Deadlines</h1>
-                <p>This page will show notable campus dates and deadlines missed while student is traveling.</p> 
+                <p>This page shows notable campus dates and deadlines missed while student is traveling.</p> 
             </div>
 
-            <p id="key-date-deadline-message"></p> 
+            <p id="key-date-deadline-message" role="status"></p> 
 
             <!-- Key dates table: campus dates and deadlines affected by travel (start date, end date, event, notes),
             to be filled from an script.js array of academic calendar dates, with a "date updated" line. -->
@@ -61,9 +61,6 @@
             </div>
             <p id="date-updated-message"></p>
         </main>
-
-        <!-- TODO - identify and build content -->
-        <footer></footer>
     </div>
     <!-- Scripts load last so the page content exists first. The Bootstrap bundle powers
      the navbar's hamburger menu and must come before our own script.js. -->
