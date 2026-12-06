@@ -241,7 +241,9 @@ function showKeyDates() {
   for (const item of tripKeyDates) {
     const itemRow = document.createElement("tr");
     const itemStartDate = document.createElement("td");
+    itemStartDate.classList.add("no-wrap");
     const itemEndDate = document.createElement("td");
+    itemEndDate.classList.add("no-wrap");
     const itemEvent = document.createElement("td");
     const itemNotes = document.createElement("td");
     itemStartDate.textContent = item.startDate;

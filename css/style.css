@@ -26,8 +26,9 @@
   width: 8rem;
 }
 
-
-
+@media(max-width: 576px) {
+  .no-wrap {white-space: nowrap}
+}
 
 /* Makes the confirmation-message line stand out after user inputs trip information. */
 #confirmation-message {
