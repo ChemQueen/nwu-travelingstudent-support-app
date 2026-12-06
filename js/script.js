@@ -67,32 +67,64 @@ if (classForm) {
 };
 
 async function getForecast() {
-  const urlLocation = "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(chosenLocation) + "&count=1&language=en&format=json"
+  const urlLocation = "https://geocoding-api.open-meteo.com/v1/search?name=" 
+  + encodeURIComponent(chosenLocation) + "&count=1&language=en&format=json"
+  
   console.log(urlLocation)
 
-  const response1 = await fetch(urlLocation);
-  const data1 = await response1.json();
+  let data1;
+  try {
+    const response1 = await fetch(urlLocation); // network drops, ERR_CONNECTION_RESET case
+    if (!response1.ok) {
+      throw new Error("Server answered with status " + response1.status); // server responds with 500 server error
+    }
+    data1 = await response1.json(); // JSON body returned not valid
+  } catch (error) {
+    document.getElementById("weather-message").textContent = "Network failure, try again.";
+    console.error(error);
+    return;
+  }
+
+  // const response1 = await fetch(urlLocation);
+  // const data1 = await response1.json();
+
+  
+  if (!data1.results) {
+    document.getElementById("weather-message").textContent = ("Destination not found, try again.");
+    return;
+  }
+
   const locationLatitude = data1.results[0].latitude;
   const locationLongitude = data1.results[0].longitude;
   const mapLeft = locationLongitude - 0.05;
   const mapRight = locationLongitude + 0.05;
   const mapBottom = locationLatitude - 0.05;
   const mapTop = locationLatitude + 0.05;
-  const urlMap = "https://www.openstreetmap.org/export/embed.html?bbox=" + mapLeft + "," + mapBottom + "," + mapRight + "," + mapTop + "&layer=mapnik&marker=" + locationLatitude + "," + locationLongitude
+  const urlMap = "https://www.openstreetmap.org/export/embed.html?bbox=" 
+  + mapLeft + "," + mapBottom + "," + mapRight + "," + mapTop 
+  + "&layer=mapnik&marker=" + locationLatitude + "," + locationLongitude
   eventMap.src = urlMap;
   const timeZone = data1.results[0].timezone;
+  
   console.log(locationLatitude);
   console.log(locationLongitude);
   console.log(timeZone);
   
-  const urlWeather = "https://api.open-meteo.com/v1/forecast?latitude="+ locationLatitude + "&longitude=" + locationLongitude + "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code&timezone=" + timeZone + "&temperature_unit=fahrenheit&start_date=" + chosenDate + "&end_date=" + chosenDate
+  const urlWeather = "https://api.open-meteo.com/v1/forecast?latitude=" 
+  + locationLatitude + "&longitude=" + locationLongitude 
+  + "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code&timezone=" 
+  + timeZone + "&temperature_unit=fahrenheit&start_date=" + chosenDate + "&end_date=" + chosenDate
+
   console.log(urlWeather);
+
   // Requests hourly temperatures from the Open-Meteo forecast API (no key needed).
   // The URL sets the location, Fahrenheit units, and the timezone so the hours 
   // match local time instead of GMT.
   // The date comes from localStorage. await pauses until the response arrives.
+
   const response2 = await fetch(urlWeather);
   const data2 = await response2.json();
+
   console.log(data2.hourly);
   // hourly.temperature_2m holds one value per hour starting at midnight local time,
   // so the index is the hour of the day: 10 = 10 a.m., 14 = 2 p.m., 18 = 6 p.m.
@@ -130,6 +162,7 @@ const midTemp = document.getElementById("afternoon-temp");
 const midForecast = document.getElementById("afternoon-forecast");
 const pmTemp = document.getElementById("evening-temp");
 const pmForecast = document.getElementById("evening-forecast");
+
 
 const weather_code = {
 	"0": "Clear sky",
