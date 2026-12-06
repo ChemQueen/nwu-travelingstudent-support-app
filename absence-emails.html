@@ -41,7 +41,7 @@
                 <h1>Absence Email Generator</h1>
                 <p>This page will draft absence email notifications students can send to their instructors.</p> 
             </div>
-    
+            <p id="email-message"></p>
             <div class="mt-4 mb-5">
                 <div class="row g-3">
                     <!-- Your Classes: the student enters a missed class, instructor, and make-up plan information for 
@@ -50,7 +50,6 @@
                         <div class="p-3 h-100 nwu-lightgold">
                             <h2>Your Missed Class</h2>
                             <p>This is where a student will identify class, instructor, and content missed for travel.</p>
-                            <p id="email-message"></p>
                             <!-- Semantic HTML <form> used to group controls for collecting input from a user. -->
                             <!-- id="class-form" is used by script.js to find it and save info from each of the input fields. -->
                             <form id="class-form">
@@ -80,10 +79,10 @@
                     <section class="col-md-6">
                         <div class="p-3 h-100 nwu-lightgold">
                             <h2>Your Missed Class Email</h2>
-                            <p id="email-draft"></p>
-                            <div class="mt-3">
+                            <p class="bg-white p-3 rounded" id="email-draft"></p>
+                            <div class=" d-flex align-items-center gap-3 flex-wrap mt-3">
                                 <button type="button" class="btn btn-primary" id="copy-button">Copy</button>
-                                <p id="copy-message" role="status"></p>
+                                <p class="bg-white px-3 py-1 rounded mb-0" id="copy-message" role="status"></p>
                             </div>
                         </div>
                     </section>
