@@ -33,7 +33,7 @@ function updateEmail() {
   " during this time period, I propose the following plan to make up the work I will miss: "
   + "\n\n" + (makeupPlan.value || "[make-up plan]") + "."
   + "\n\n" + "At your earliest convenience, please let me know if you approve of this make-up plan, "
-  + " or suggest a plan that you do approve."
+  + "or suggest a plan that you do approve."
   + "\n\n" + "Sincerely," 
   + "\n" + (yourName.value || "[your name]")
 }
@@ -57,9 +57,15 @@ if (classForm) {
     classForm.addEventListener("input", function(event) {
       updateEmail();
     });
-    copyButton.addEventListener("click", function() {
+    copyButton.addEventListener("click", async function() {
       const text = emailDraft.textContent;
-      navigator.clipboard.writeText(text).then(function(){copyMessage.textContent="Copied!"});
+      try {
+        await navigator.clipboard.writeText(text);
+        copyMessage.textContent="Copied!";
+      } catch (error) {
+        copyMessage.textContent="Copy not available, copy/paste yourself.";
+        console.error(error);
+      }
     });
   } else {
     document.getElementById("email-message").textContent = "Please enter trip info on Home page!"
