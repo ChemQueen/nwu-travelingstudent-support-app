@@ -1,19 +1,11 @@
-/* Makes the Home banner fit the university's webpage design. */
+/* NWU gold box (page banners, forms, and cards across all four pages). */
 .nwu-lightgold {
   background-color: #B3A369;
   border-radius: 0.5rem;
 }
 
-.nwu-darkgold {
-  background-color: #9D8F5F;
-  border-radius: 0.5rem;
-}
-
-.nwu-yellow {
-  background-color: #FBFA06;
-  border-radius: 0.5rem;
-}
-
+/* Column widths for the Key Dates table headers: Start Date, End Date (col-date),
+   Event (col-event), and Notes (col-notes). */
 .col-date {
   width: 6rem;
 }
@@ -26,11 +18,15 @@
   width: 8rem;
 }
 
+/* On screens 576px wide or less (phones), keep each date on one line.
+   script.js adds the no-wrap class to the Start Date and End Date cells.
+   The wider table then scrolls sideways inside the table-responsive wrapper. */
 @media(max-width: 576px) {
   .no-wrap {white-space: nowrap}
 }
 
-/* Makes the confirmation-message line stand out after user inputs trip information. */
+/* "Trip saved!" message beside the Submit button on Home. It sits in a white box
+   (bg-white), which keeps the dark green readable against the gold form. */
 #confirmation-message {
   font-size: 1.5rem;
   font-weight: bold;
@@ -42,25 +38,33 @@
   white-space: pre-wrap;
 }
 
+/* Red message under the Absence Emails banner, shown when no trip is saved.
+   It sits on a white background, so the red meets contrast requirements. */
 #email-message {
   font-size: 1.5rem;
   font-weight: bold;
   color: rgb(221, 7, 7);
 }
 
+/* "Copied!" or copy-failed message beside the Copy button. It sits in a white box
+   (bg-white), which keeps the dark green readable against the gold card. */
 #copy-message {
   font-size: 1.5rem;
   font-weight: bold;
   color: darkgreen;
 }
 
-/* Makes the weather-message line stand out so user is alerted to input travel information. */
+/* Red message under the Destination Weather banner. Tells the student to enter a trip,
+   or that the weather could not load (destination not found, network failure, date out of range).
+   It sits on a white background, so the red meets contrast requirements. */
 #weather-message {
   font-size: 1.5rem;
   font-weight: bold;
   color: rgb(221, 7, 7);
 }
 
+/* Red message under the Key Dates banner. Shown when no trip is saved
+   or when no key dates fall during the trip. It sits on a white background. */
 #key-date-deadline-message {
   font-size: 1.5rem;
   font-weight: bold;

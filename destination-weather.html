@@ -35,26 +35,28 @@
      mt-4 adds space at top -->
     <div class="container mt-4">
         <!-- Main content for the Destination Weather page: 
-        using event date and destination saved in localStorage, 
-        weather forecast for morning, afternoon, evening and destination map shown. -->
+        the forecast and map for the event date and destination saved on Home. -->
         <main>
             <!-- Page introduction: feature name and one-line purpose -->
             <div class="p-3 nwu-lightgold">
                 <h1>Destination Weather and Location</h1>
                 <p>This page shows destination weather and location for day of event.</p>
             </div>
+            <!-- Shows a message instead of the forecast: no trip saved, network failure, destination not found, 
+            or an event date outside the forecast range. role="status" has screen readers announce it. -->
             <p id="weather-message" role="status"></p>
             <div class="mt-4 mb-5 p-3">
                 <div class="row g-3">
                     <!-- Event Day Forecast: morning, afternoon and evening weather at the trip destination,
-                    from the Open-Meteo API for the travel dates saved in localStorage. -->
+                    from the Open-Meteo API for the event date saved in localStorage. The heading (id="event-date-location") 
+                    is replaced with the student's destination by script.js. -->
                     <section class="col-md-6">
                         <h2 id="event-date-location">Event Day</h2>
                         <div class="nwu-lightgold p-3 mb-3">
                             <h3>Morning (10:00 a.m.)</h3>
                             <p id="morning-temp"></p>
                             <p id="morning-forecast"></p>
-                        </div>   
+                        </div>  
                         <div class="nwu-lightgold p-3 mb-3">
                             <h3>Afternoon (2:00 p.m.)</h3>
                             <p id="afternoon-temp"></p>
@@ -66,10 +68,10 @@
                             <p id="evening-forecast"></p>
                         </div>
                     </section>
-                    <!-- Destination Map: a map of the trip destination, planned from OpenStreetMap. -->
+                    <!-- Destination Map: an OpenStreetMap embed. script.js sets the iframe address
+                    after it finds the destination's coordinates. -->
                     <section class="col-md-6">
                         <h2>Destination Map</h2>
-                        <!-- <p>Map showing event location (with link to Google Maps?).</p> -->
                         <iframe 
                             id="event-map" 
                             title="embedded map of named event destination" 

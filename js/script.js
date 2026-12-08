@@ -1,15 +1,17 @@
-// script.js: shared by all four pages. Currently handles the Your Trip form on the Home page;
-// code for the weather request and other pages will be added below.
+// script.js: shared by all four pages. Each section below runs only on the page that has
+// its elements (getElementById returns null elsewhere): the Your Trip form (Home), the absence
+// email draft (Absence Emails), the weather forecast (Destination
+// Weather), and the key dates table (Key Dates and Deadlines).
 const form = document.getElementById("travel-form");
 
 // The form exists only on the Home page, so the if check skips this block on other pages
-// (getElementById returns null there). When the form is submitted with all required
-// fields filled, preventDefault stops the page reload so the values can be saved instead.
+// (getElementById returns null there). On submit, preventDefault stops the page reload
+// so the values can be saved instead.
 if (form) {
   form.addEventListener("submit", function(event) {
     event.preventDefault();
-    // Input values identified by id are assigned 
-    // and saved in localStorage using names then read by other pages using the key.
+    // Read each field's value and save it in localStorage under a key name.
+    // The other three pages read these saved values back using the same keys.
     const tripName = document.getElementById("trip-name").value;
     const destination = document.getElementById("destination").value;
     const departDate = document.getElementById("depart-date").value;
@@ -25,6 +27,9 @@ if (form) {
   })
 };
 
+// Builds the absence email text from the saved trip and the four form fields.
+// A blank field shows a [placeholder] so the draft always reads as a complete email.
+// Runs once on load and again each time the student types.
 function updateEmail() {
   emailDraft.textContent = "Dear " + (instructorName.value || "[instructor]") + ","
   + "\n\n" + "I will be traveling for " + tripName + " to "  + destination 
@@ -38,6 +43,8 @@ function updateEmail() {
   + "\n" + (yourName.value || "[your name]")
 }
 
+// Saved trip values from localStorage, and the Absence Emails page elements.
+// On other pages the elements do not exist, so these are null and the code below skips them.
 const classForm = document.getElementById("class-form");
 const tripName = localStorage.getItem("tripName");
 const destination = localStorage.getItem("destination");
@@ -51,6 +58,9 @@ const emailDraft = document.getElementById("email-draft");
 const copyButton = document.getElementById("copy-button");
 const copyMessage = document.getElementById("copy-message");
 
+// Absence Emails page: if a trip is saved, show the draft and keep it updated as the student types.
+// Copy puts the draft on the clipboard. If the browser refuses, the student is told to copy it by hand.
+// With no saved trip, ask the student to go to Home.
 if (classForm) {
   if (departDate && returnDate) {
     updateEmail();
@@ -72,6 +82,9 @@ if (classForm) {
   }
 };
 
+// Destination Weather page: finds the destination's coordinates, shows the map, then shows the
+// event day forecast. It stops with a message for the student if the network fails,
+// the destination is not found, or the event date is outside the forecast range.
 async function getForecast() {
   const urlLocation = "https://geocoding-api.open-meteo.com/v1/search?name=" 
   + encodeURIComponent(chosenLocation) + "&count=1&language=en&format=json"
@@ -85,11 +98,11 @@ async function getForecast() {
   // so the check after this block handles that case.
   let data1;
   try {
-    const response1 = await fetch(urlLocation); // network drops, ERR_CONNECTION_RESET case
+    const response1 = await fetch(urlLocation); // fails if the network drops (ERR_CONNECTION_RESET)
     if (!response1.ok) {
       throw new Error("Server answered with status " + response1.status); // server responds with 500 server error
     }
-    data1 = await response1.json(); // JSON body returned not valid
+    data1 = await response1.json(); // fails if the response body is not valid JSON
   } catch (error) {
     document.getElementById("weather-message").textContent = "Network failure, try again.";
     console.error(error);
@@ -140,8 +153,8 @@ async function getForecast() {
   // below shows the date message. The catch handles only real network or JSON failures.
   let data2;
   try {
-    const response2 = await fetch(urlWeather); // network drops, ERR_CONNECTION_RESET case
-    data2 = await response2.json(); // JSON body returned not valid
+    const response2 = await fetch(urlWeather); // fails if the network drops (ERR_CONNECTION_RESET)
+    data2 = await response2.json(); // fails if the response body is not valid JSON
   } catch (error) {
     document.getElementById("weather-message").textContent = "Network failure, try again.";
     console.error(error);
@@ -175,7 +188,7 @@ async function getForecast() {
   console.log(midForecastTemp, midPrecipProb, midWeather);
   console.log(pmForecastTemp, pmPrecipProb, pmWeather);
 
-  // Update the DOM with the location, date, forecast.
+  // Show the temperature and forecast text for morning, afternoon and evening.
   amTemp.textContent = "Temperature: " + amForecastTemp + " °F";
   amForecast.textContent = "Forecast: " + weather_code[amWeather] + " with " + amPrecipProb + "% chance of precipitation.";
   midTemp.textContent = "Temperature: " + midForecastTemp + " °F" 
@@ -184,6 +197,7 @@ async function getForecast() {
   pmForecast.textContent = "Forecast: " + weather_code[pmWeather] + " with " + pmPrecipProb + "% chance of precipitation."; 
 }
 
+// Saved event date and destination, and the Destination Weather page elements (null elsewhere).
 const chosenDate = localStorage.getItem("eventDate");
 const chosenLocation = localStorage.getItem("destination");
 const eventMap = document.getElementById("event-map");
@@ -194,7 +208,7 @@ const midForecast = document.getElementById("afternoon-forecast");
 const pmTemp = document.getElementById("evening-temp");
 const pmForecast = document.getElementById("evening-forecast");
 
-
+// Open-Meteo reports weather as a numeric code. This table turns each code into plain words.
 const weather_code = {
 	"0": "Clear sky",
 	"1": "Mainly clear",
@@ -227,6 +241,9 @@ const weather_code = {
 	"99": "Thunderstorm with heavy hail"
 };
 
+// Destination Weather page: with a saved event date, show the heading and start the forecast
+// request. The heading shows what the student typed, even if the lookup then fails.
+// With no saved trip, ask the student to go to Home.
 if (amForecast) {
   if (chosenDate) {
     document.getElementById("event-date-location").textContent = chosenDate + " " + chosenLocation + " Weather";
@@ -236,6 +253,9 @@ if (amForecast) {
   }
 };
 
+// Shows each key date that overlaps the trip, one table row per date. A date overlaps if it
+// starts on or before the return date and ends on or after the departure date. ISO dates
+// (yyyy-mm-dd) compare correctly as text. The date cells get the no-wrap class (see style.css).
 function showKeyDates() {
   const tripKeyDates = keyDates.filter(function(item) {
     return item.startDate <= returnDate && item.endDate >= departDate
@@ -264,6 +284,8 @@ function showKeyDates() {
   }
 }
 
+// Key dates from the NWU academic calendar, typed in by hand.
+// Update this list and dateUpdated when the calendar changes.
 const keyDates = [
   {startDate: "2026-12-07", endDate: "2026-12-11", event: "Culmination Week", notes: "Last week of the 26/FA term, no exams, only project presentations and practicum exams administered this week."},
   {startDate: "2026-12-14", endDate: "2026-12-17", event: "Finals Week", notes: "Finals Exams are scheduled for Dec 14 thru Dec 17"},
@@ -278,7 +300,8 @@ const keyDateDeadlineMessage = document.getElementById("key-date-deadline-messag
 const keyDateDeadlineBody = document.getElementById("key-date-deadline-body");
 const dateUpdatedMessage = document.getElementById("date-updated-message");
 
-
+// Key Dates page: show when the list was last updated, then the table for the saved trip.
+// With no saved trip, ask the student to go to Home.
 if (keyDateDeadlineBody) {
   dateUpdatedMessage.textContent = "Date Updated: " + dateUpdated;
   if (departDate && returnDate) {

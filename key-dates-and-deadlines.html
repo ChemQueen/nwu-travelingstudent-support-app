@@ -33,7 +33,8 @@
 
     <!-- Bootstrap layout centers the page content and adds margins, mt-4 adds space at top -->
     <div class="container mt-4">
-        <!-- Main content for the Key Dates and Deadlines page: key dates and deadline from academic calendar. -->
+        <!-- Main content for the Key Dates and Deadlines page: key dates and deadlines from the NWU academic calendar 
+        that fall during the saved trip. -->
         <main>
             <!-- Page introduction: feature name and one-line purpose -->
             <div class="p-3 nwu-lightgold">
@@ -41,10 +42,14 @@
                 <p>This page shows notable campus dates and deadlines missed while student is traveling.</p> 
             </div>
 
+            <!-- Shown when no trip is saved or no key dates fall during the trip. 
+            role="status" makes screen readers announce the message when it appears.-->
             <p id="key-date-deadline-message" role="status"></p> 
 
-            <!-- Key dates table: campus dates and deadlines affected by travel (start date, end date, event, notes),
-            to be filled from an script.js array of academic calendar dates, with a "date updated" line. -->
+            <!-- Key dates table: campus dates and deadlines that overlap the trip (start date, end date,
+            event, notes). script.js fills the rows from a list of NWU calendar dates and shows
+            the "date updated" line below. -->
+            <!-- table-responsive lets the table scroll sideways inside its box on narrow screens. -->
             <div class="table-responsive">
             <table class="table">
                 <thead>
@@ -59,6 +64,7 @@
                 </tbody>
             </table> 
             </div>
+            <!-- Shows when the key dates list was last updated. script.js fills it in. -->
             <p id="date-updated-message"></p>
         </main>
     </div>

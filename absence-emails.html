@@ -33,19 +33,19 @@
     
     <!-- Bootstrap layout centers the page content and adds margins, mt-4 adds space at top -->
     <div class="container mt-4">
-        <!-- Main content for the Absence Emails page: using trip travel dates saved in localStorage, 
-        a missed class will be identified and email absence notification draft created. -->
+        <!-- Main content for the Absence Emails page: the student fills in the class, instructor and
+        make-up plan, and the page writes an absence email using the trip dates saved on Home. -->
         <main>
             <!-- Page introduction: feature name and one-line purpose -->
             <div class="p-3 nwu-lightgold">
                 <h1>Absence Email Generator</h1>
                 <p>This page drafts absence email notifications students can send to their instructors.</p> 
             </div>
+            <!-- Prompt to enter a trip on Home when none is saved. role="status" has screen readers announce it. -->
             <p id="email-message" role="status"></p>
             <div class="mt-4 mb-5">
                 <div class="row g-3">
-                    <!-- Your Classes: the student enters a missed class, instructor, and make-up plan information for 
-                    instructional content missed for travel. -->
+                    <!-- Your Missed Class: the student enters the instructor, class, make-up plan, and their own name. -->
                     <section class="col-md-6">
                         <div class="p-3 h-100 nwu-lightgold">
                             <h2>Your Missed Class</h2>
@@ -75,12 +75,15 @@
                             </form>
                         </div>
                     </section>
-                    <!-- Your Emails: a ready-to-copy absence email draft for each class entered above. -->
+                    <!-- Your Email: the absence email draft, rewritten as the student types. The white background
+                    makes the text easy to read, and the Copy button below puts it on the clipboard. -->
                     <section class="col-md-6">
                         <div class="p-3 h-100 nwu-lightgold">
                             <h2>Your Missed Class Email</h2>
                             <p class="bg-white p-3 rounded" id="email-draft"></p>
-                            <div class=" d-flex align-items-center gap-3 flex-wrap mt-3">
+                            <!-- The Copy button and its result message share one line (d-flex). On a narrow screen the
+                            message wraps below the button (flex-wrap). The message has a white background for contrast. -->
+                            <div class="d-flex align-items-center gap-3 flex-wrap mt-3">
                                 <button type="button" class="btn btn-primary" id="copy-button">Copy</button>
                                 <p class="bg-white px-3 py-1 rounded mb-0" id="copy-message" role="status"></p>
                             </div>
